@@ -81,6 +81,7 @@ h1{font:800 clamp(32px,9vw,44px)/1.05 Poppins;letter-spacing:-.03em;text-align:c
 .btns{display:grid;gap:10px;width:min(100%,360px);margin:0 auto}
 .hint{font-size:13px;color:var(--soft);text-align:center;margin:4px 0 0}
 .toast{min-height:22px;text-align:center;font:600 14px Poppins;color:#FFE08A;margin-top:4px}
+.cta{width:min(100%,360px);margin:14px auto 0;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:15px}
 .cap{width:min(100%,360px);margin:18px auto 0;background:rgba(0,0,0,.22);border-radius:18px;padding:14px 16px;font-size:14px;color:#fff}
 .cap div{color:var(--soft);font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:4px}
 </style>
@@ -96,13 +97,14 @@ h1{font:800 clamp(32px,9vw,44px)/1.05 Poppins;letter-spacing:-.03em;text-align:c
     <button class="big ghost" id="copy">Copy story caption</button>
     <button class="big ghost" id="again">Take it again</button>
   </div>
+  <a class="big ghost cta" href="https://heyoddlyhuman.github.io/quiz/start/">Stop your overthinking — 7-Day Reset 💜</a>
   <div class="cap"><div>CAPTION</div><span id="captext"></span></div>
 </section>
 </div>
 
 <script>
 {
-const HANDLE = '@oddlyhuman';
+const HANDLE = '@heyoddlyhuman';
 const INK = '#2B2E4A';
 const PAL = {
   Y:{body:'#FED178',arm:'#DAB265',hi:'#FFF1C9',deep:'#F2B94B',name:'Yellow',em:'💛'},
