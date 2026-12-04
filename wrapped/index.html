@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OddlyHuman Wrapped 2026</title>
+<meta name="description" content="6 tiny questions. Find out if you were Yellow, Purple or Mint this year — and get a card for your story.">
+<meta property="og:title" content="Which OddlyHuman were you in 2026? 🎁">
+<meta property="og:description" content="6 tiny questions. One very honest card for your story.">
+<meta name="theme-color" content="#2B1F3F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Fredoka:wght@600;700&family=Caveat:wght@600;700&family=Rubik+Mono+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, a little self-roasting — like the Reels.
+   IDEA: a year-end "Wrapped" story you open like a gift, ending in a story-sized card.
+   PICTURE: the three OddlyHuman characters, then YOUR character big on the card.
+   COLOUR and TYPE: dusk room (plum → rose) in both themes; Yellow #FED178, Purple #B8A1F0, Mint #A7C4B6; Poppins.
+   LAYOUT: one phone-width column, one screen at a time: intro → 6 questions → card. */
+:root{color-scheme:dark;--bg:#24183a;--bg2:#4a3157;--ink:#fff;--soft:rgba(255,255,255,.72);--dk:#2B2E4A;--y:#FED178;--p:#B8A1F0;--m:#A7C4B6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 70% at 50% 0%,#c0628a55,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:22px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+.brand{text-align:center;font:600 12px Poppins;letter-spacing:.3em;color:var(--soft)}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.big{display:block;width:100%;min-height:56px;border-radius:30px;background:#fff;color:var(--dk);font:800 18px Poppins;padding:14px 22px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .15s}
+.big:active{transform:scale(.97)}
+.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.25)}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<div class="brand">ODDLYHUMAN</div>
+
+<style>
+.trio{display:flex;justify-content:center;align-items:flex-end;gap:2%;margin:28px 0 8px;height:clamp(170px,46vw,230px)}
+.trio svg{height:100%;width:auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.3));animation:bob 2.6s ease-in-out infinite}
+.trio svg:nth-child(2){animation-delay:.4s}.trio svg:nth-child(3){animation-delay:.8s}
+.gift{display:inline-block;background:#E9667E;color:#fff;font:700 13px Poppins;padding:6px 14px;border-radius:20px;margin:0 auto 14px}
+h1{font:800 clamp(32px,9vw,44px)/1.05 Poppins;letter-spacing:-.03em;text-align:center;margin:6px 0 12px;text-wrap:balance}
+.lede{text-align:center;color:var(--soft);font-size:16px;margin:0 auto 26px;max-width:34ch}
+.small{text-align:center;color:var(--soft);font-size:13px;margin-top:14px}
+</style>
+<section id="s0" class="screen on">
+  <div class="trio" id="trio"></div>
+  <div style="text-align:center"><span class="gift">🎁 2026 Wrapped is here</span></div>
+  <h1>Which OddlyHuman were you this year?</h1>
+  <p class="lede">6 tiny questions. One very honest card for your story.</p>
+  <button class="big" id="go">Open my Wrapped</button>
+  <p class="small">Takes 30 seconds · nothing is saved</p>
+</section>
+
+<style>
+.bar{display:flex;gap:6px;margin:22px 0 26px}.bar i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}.bar i.on{background:#fff}
+.qn{font:700 13px Poppins;letter-spacing:.12em;color:var(--soft);margin-bottom:6px}
+.q{font:800 clamp(24px,6.6vw,30px)/1.15 Poppins;letter-spacing:-.02em;margin:0 0 22px;text-wrap:balance}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;text-align:left;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);color:#fff;border-radius:22px;padding:14px 18px;font:600 16px/1.35 Poppins;transition:background .15s,transform .15s}
+.opt:hover{background:rgba(255,255,255,.18)}.opt:active{transform:scale(.98)}
+.opt.pick{background:#fff;color:var(--dk)}
+.opt b{flex:none;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.18);font:800 14px Poppins}
+.opt.pick b{background:var(--dk);color:#fff}
+.peek{margin-top:auto;padding-top:24px;display:flex;justify-content:center;height:150px}.peek svg{height:100%;width:auto}
+.back{align-self:flex-start;background:none;color:var(--soft);font:600 14px Poppins;padding:10px 0;min-height:44px}
+</style>
+<section id="s1" class="screen">
+  <div class="bar" id="bar"></div>
+  <div class="qn" id="qn"></div>
+  <h2 class="q" id="q"></h2>
+  <div class="opts" id="opts"></div>
+  <button class="back" id="back">← Back</button>
+  <div class="peek" id="peek"></div>
+</section>
+
+<style>
+.res h2{font:800 28px/1.1 Poppins;text-align:center;margin:18px 0 4px;letter-spacing:-.02em}
+.res .sub{text-align:center;color:var(--soft);margin:0 0 16px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px}.chip{min-height:44px;padding:8px 16px;border-radius:22px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);color:#fff;font:700 14px Poppins}.chip.on{background:#fff;color:var(--dk)}
+.cardbox{position:relative;width:min(100%,360px);aspect-ratio:9/16;margin:0 auto 18px;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);background:rgba(255,255,255,.08)}
+.cardbox img{width:100%;height:100%;display:block;-webkit-touch-callout:default}
+.cardbox .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-weight:600}
+.btns{display:grid;gap:10px;width:min(100%,360px);margin:0 auto}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin:4px 0 0}
+.toast{min-height:22px;text-align:center;font:600 14px Poppins;color:#FFE08A;margin-top:4px}
+.cap{width:min(100%,360px);margin:18px auto 0;background:rgba(0,0,0,.22);border-radius:18px;padding:14px 16px;font-size:14px;color:#fff}
+.cap div{color:var(--soft);font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:4px}
+</style>
+<section id="s2" class="screen res">
+  <h2 id="rt">Your 2026 Wrapped</h2>
+  <p class="sub" id="rs"></p>
+  <div class="chips" role="tablist" aria-label="Card style"><button class="chip on" data-s="scrap">✿ Scrapbook</button><button class="chip" data-s="news">📰 Newspaper</button><button class="chip" data-s="bento">▦ Bento</button></div>
+  <div class="cardbox"><div class="load" id="load">Wrapping your year…</div><img id="cardimg" alt="Your OddlyHuman Wrapped card"></div>
+  <div class="btns">
+    <button class="big" id="save" hidden>Save card to share on your story</button>
+    <p class="hint" id="hint">Press and hold the card to save it, then post it to your story.</p>
+    <div class="toast" id="toast" role="status"></div>
+    <button class="big ghost" id="copy">Copy story caption</button>
+    <button class="big ghost" id="again">Take it again</button>
+  </div>
+  <div class="cap"><div>CAPTION</div><span id="captext"></span></div>
+</section>
+</div>
+
+<script>
+{
+const HANDLE = '@oddlyhuman';
+const INK = '#2B2E4A';
+const PAL = {
+  Y:{body:'#FED178',arm:'#DAB265',hi:'#FFF1C9',deep:'#F2B94B',name:'Yellow',em:'💛'},
+  P:{body:'#B8A1F0',arm:'#9E89CC',hi:'#E4DCFF',deep:'#9277E0',name:'Purple',em:'💜'},
+  M:{body:'#A7C4B6',arm:'#8FA99C',hi:'#DDF0E5',deep:'#7FA694',name:'Mint',em:'💚'}
+};
+const RES = {
+  M:{title:'The Overthinker',line:'You don’t overthink. You just think… a lot.',
+     stats:n=>[[n(600,999),'times you replayed one awkward conversation'],[n(1200,3400).toLocaleString('en-US'),'texts typed… then deleted'],['#1','thought: “wait, what did they mean by that?”']],
+     era:'2027 era: thinking less, living more'},
+  P:{title:'The Secret Softie',line:'Says “I’m not going.” Goes anyway. Every time.',
+     stats:n=>{const k=n(40,90);return [[k,'times you said “I’m not going”'],[k,'times you went anyway'],['#1','place: under a blanket']]},
+     era:'2027 era: protecting your peace (and still showing up)'},
+  Y:{title:'The Brave Face',line:'The sunshine of every group chat — even on low battery.',
+     stats:n=>[[n(900,1500).toLocaleString('en-US'),'times you said “I’m fine 😊”'],[n(30,99),'friends you cheered up'],['#1','genre: smiling through it']],
+     era:'2027 era: saying how you really feel'}
+};
+const QS = [
+  ['Someone texts you: “we need to talk.” You…',[['M','Replay every conversation from the last 3 months'],['P','Put the phone face down. Nap first.'],['Y','Reply “sure!! 😊” and panic quietly']]],
+  ['A friend invites you out tonight.',[['Y','“YES!!” (you are so tired)'],['M','“Who’s going? What time? Why?”'],['P','“I’m not going.” …goes anyway']]],
+  ['Someone asks “how are you?”',[['P','“Tired. Always tired.”'],['Y','“I’m good!! you?” (it’s complicated)'],['M','Takes 6 seconds deciding how honest to be']]],
+  ['Your perfect Sunday looks like…',[['M','Lying awake thinking about something from 2019'],['Y','Helping three friends with their problems'],['P','Blanket, snacks, zero humans']]],
+  ['Your phone right now has…',[['P','47 unread messages (you’ll get to them)'],['M','3 unsent drafts to the same person'],['Y','200 emojis sent today']]],
+  ['Your 2027 wish:',[['Y','To actually say how I feel'],['P','Protect my peace (still show up for my people)'],['M','To think less. (I’ve thought about it a lot.)']]]
+];
+
+// ---------- characters (same build as the Reels) ----------
+function eyes(type,s){const ex=s*38,ey=-342;switch(type){
+  case'happy':return `<path d="M${ex-17},${ey+6} Q${ex},${ey-16} ${ex+17},${ey+6}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`;
+  case'closed':return `<path d="M${ex-16},${ey} Q${ex},${ey+10} ${ex+16},${ey}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  case'dot':return `<circle cx="${ex}" cy="${ey}" r="11.5" fill="${INK}"/>`;
+  case'wide':return `<circle cx="${ex}" cy="${ey}" r="19" fill="#fff"/><circle cx="${ex}" cy="${ey}" r="9.5" fill="${INK}"/><circle cx="${ex+3}" cy="${ey-3}" r="3" fill="#fff"/>`;
+  case'tired':return `<path d="M${ex-19},${ey-4} L${ex+19},${ey-4}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M${ex-10},${ey-3} A10,9 0 0 0 ${ex+10},${ey-3}" fill="${INK}"/>`;
+  case'flat':return `<path d="M${ex-21},${ey-6} L${ex+21},${ey-6}" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M${ex-11},${ey-3} A11,10 0 0 0 ${ex+11},${ey-3}" fill="${INK}"/>`;}return''}
+function mouth(type){const my=-300;switch(type){
+  case'grin':return `<path d="M-34,${my-8} Q0,${my-6} 34,${my-8} Q30,${my+30} 0,${my+32} Q-30,${my+30} -34,${my-8} Z" fill="${INK}"/><ellipse cx="0" cy="${my+20}" rx="14" ry="8" fill="#F28B9B"/>`;
+  case'smile':return `<path d="M-20,${my-2} Q0,${my+16} 20,${my-2}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  case'tiny':return `<path d="M-11,${my} Q0,${my+8} 11,${my}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+  case'flat':return `<path d="M-15,${my+3} L15,${my+3}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  case'o':return `<ellipse cx="0" cy="${my+4}" rx="10" ry="13" fill="${INK}"/>`;}return''}
+function charG(c,o={}){
+  const p=PAL[c],e=o.eyes||(c==='Y'?'dot':c==='P'?'tired':'flat'),m=o.mouth||(c==='Y'?'smile':c==='P'?'tiny':'flat');
+  const aL=o.aL??8,aR=o.aR??-8,bl=o.blush??(c==='Y'?.75:0);
+  const arm=(a,x)=>`<g transform="translate(${x*.93},-186) rotate(${a})"><rect x="-19" y="-6" width="38" height="150" rx="19" fill="${p.arm}"/></g>`;
+  let face=eyes(e,-1)+eyes(e,1)+mouth(m);
+  if(bl>0)face+=`<ellipse cx="-62" cy="-314" rx="18" ry="10" fill="#F7A1A6" opacity="${bl}"/><ellipse cx="62" cy="-314" rx="18" ry="10" fill="#F7A1A6" opacity="${bl}"/>`;
+  if(o.sweat)face+=`<path d="M86,-400 q-14,26 0,32 q14,-6 0,-32z" fill="#8FD3FF"/>`;
+  return `<path d="M-100,-42 Q-100,0 -58,0 L58,0 Q100,0 100,-42 L95,-150 C95,-214 52,-244 0,-244 C-52,-244 -95,-214 -95,-150 Z" fill="${p.body}"/>`+
+    `<rect x="-64" y="-190" width="22" height="140" rx="11" fill="${p.hi}" opacity=".22"/><circle cx="0" cy="-322" r="91" fill="${p.body}"/>`+
+    `<g transform="translate(0,-322) scale(.91) translate(0,332)">${face}</g>`+arm(aL,-84)+arm(aR,84);
+}
+const charSVG=(c,o)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-175 -430 350 440" aria-hidden="true">${charG(c,o)}</svg>`;
+
+const $=id=>document.getElementById(id);
+$('trio').innerHTML=charSVG('Y',{eyes:'happy',mouth:'grin'})+charSVG('P',{})+charSVG('M',{});
+
+// ---------- quiz ----------
+let step=0,answers=[];
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
+const peekFace={Y:{eyes:'happy',mouth:'grin'},P:{eyes:'closed',mouth:'tiny',blush:.6},M:{eyes:'wide',mouth:'o',sweat:1}};
+function renderQ(){
+  const [q,opts]=QS[step];
+  $('bar').innerHTML=QS.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+  $('qn').textContent=`QUESTION ${step+1} OF ${QS.length}`;
+  $('q').textContent=q;
+  $('opts').innerHTML=opts.map(([c,t],i)=>`<button class="opt${answers[step]===c?' pick':''}" data-c="${c}"><b>${'ABC'[i]}</b><span></span></button>`).join('');
+  [...$('opts').querySelectorAll('.opt span')].forEach((s,i)=>s.textContent=opts[i][1]);
+  $('back').style.visibility=step?'visible':'hidden';
+  $('peek').innerHTML=charSVG(['M','Y','P'][step%3],{eyes:'wide',mouth:'o'});
+}
+$('go').onclick=()=>{step=0;answers=[];renderQ();show('s1')};
+$('back').onclick=()=>{if(step>0){step--;renderQ()}};
+$('opts').onclick=e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  const c=b.dataset.c;answers[step]=c;b.classList.add('pick');
+  $('peek').innerHTML=charSVG(c,peekFace[c]);
+  setTimeout(()=>{if(step<QS.length-1){step++;renderQ()}else finish()},380);
+};
+
+// ---------- result ----------
+let blob=null,dl=null,caption='';
+function score(){
+  const s={Y:0,P:0,M:0};answers.forEach((c,i)=>s[c]+=i===QS.length-1?1.5:1);
+  const tot=Object.values(s).reduce((a,b)=>a+b,0);
+  let pc=Object.fromEntries(Object.entries(s).map(([k,v])=>[k,Math.round(v/tot*100)]));
+  const order=Object.keys(pc).sort((a,b)=>pc[b]-pc[a]||'MPY'.indexOf(a)-'MPY'.indexOf(b));
+  pc[order[0]]+=100-pc.Y-pc.P-pc.M;
+  return {pc,top:order[0],order};
+}
+function seeded(){let h=answers.join('').split('').reduce((a,ch)=>a*31+ch.charCodeAt(0),7)+Date.now()%997;return (a,b)=>{h=(h*9301+49297)%233280;return a+Math.floor(h/233280*(b-a))}}
+let D=null,style='scrap';
+async function render(){
+  $('cardimg').removeAttribute('src');$('load').style.display='grid';$('load').textContent='Wrapping your year…';blob=null;
+  try{const cv=await drawCard(style,D);blob=await new Promise(res=>cv.toBlob(res,'image/png'));$('cardimg').src=URL.createObjectURL(blob);$('load').style.display='none'}
+  catch(err){$('load').textContent='Couldn’t draw the card — try another style.'}
+}
+async function finish(){
+  show('s2');$('toast').textContent='';
+  const r=score(),R=RES[r.top],P=PAL[r.top],n=seeded(),st=R.stats(n);
+  D={c:r.top,P,R,r,st,num:st[0][0]};
+  $('rt').textContent=`You were ${P.name} ${P.em}`;
+  $('rs').textContent=R.title;
+  caption=`My 2026 Wrapped: I was ${r.pc[r.top]}% ${P.name} ${P.em} — ${R.title}. Which one are you? Find out at ${HANDLE} 🎁`;
+  $('captext').textContent=caption;
+  render();
+}
+document.querySelector('.chips').onclick=e=>{const b=e.target.closest('.chip');if(!b||b.dataset.s===style)return;style=b.dataset.s;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};
+$('again').onclick=()=>show('s0');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(caption);$('toast').textContent='Caption copied ✨'}catch(e){$('toast').textContent='Couldn’t copy — press and hold the caption below.'}};
+async function saveCard(){
+  if(!blob)return;
+  const name=`OddlyHuman_Wrapped_2026_${style}.png`,file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],text:caption});$('toast').textContent='Yay! Tag '+HANDLE+' in your story 💫';return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  if(dl){try{await dl.save({filename:name,data:blob});$('toast').textContent='Saved! Post it to your story and tag '+HANDLE+' 💫';return}catch(e){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  $('toast').textContent='Saved! Post it to your story and tag '+HANDLE+' 💫';
+}
+$('save').onclick=saveCard;
+$('save').hidden=false;$('save').textContent='Share to my story 💫';$('hint').textContent='Or press and hold the card to save it.';
+(async()=>{try{const u=window.claude&&await window.claude.use('downloads');if(u)dl=u}catch(e){}})();
+
+// ---------- the story cards (1080×1920): scrapbook · newspaper · bento ----------
+const STORY={
+  M:{head:n=>`LOCAL MINT REPLAYS ONE CONVERSATION ${n} TIMES`,deck:'STILL NOT SURE WHAT THEY MEANT.',quote:'“wait, what did they mean by that?”',
+     body:n=>`In a shocking twist, local Mint (pictured) was seen replaying a 4-second conversation for the ${n}th time. “They said ‘ok.’ With a period,” Mint told reporters. Experts say it was fine. Mint is not convinced.`},
+  P:{head:n=>`LOCAL PURPLE SAYS “I’M NOT GOING.” GOES ANYWAY.`,deck:n=>`FOR THE ${n}TH TIME THIS YEAR.`,quote:'“I’m only staying 10 minutes.”',
+     body:n=>`Local Purple (pictured) announced “I’m not going” ${n} times this year. Sources confirm Purple went every single time. “I’m only staying 10 minutes,” Purple said, four hours later.`},
+  Y:{head:n=>`LOCAL YELLOW SAYS “I’M FINE” ${n} TIMES`,deck:'SOURCES REMAIN UNCONVINCED.',quote:'“no no I’m totally fine!! 😊”',
+     body:n=>`Local Yellow (pictured) told everyone “I’m fine 😊” ${n} times this year. Witnesses called the smile “very convincing.” Friends are now offering snacks, hugs and a nap.`}
+};
+const FONTS=['500 40px Poppins','700 40px Poppins','800 40px Poppins','600 40px Fredoka','700 40px Fredoka','600 40px Caveat','700 40px Caveat','400 40px "Rubik Mono One"','400 40px "Space Mono"','700 40px "Space Mono"'];
+function loadImg(svg){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+const VB={x:-190,y:-450,w:380,h:470};
+const fullSVG=(c,o,sticker)=>{const g=charG(c,o);const sil=sticker?`<g stroke="#fff" stroke-width="34" stroke-linejoin="round">${g.replace(/(fill|stroke)="[^"]*"/g,'$1="#fff"')}</g>`:'';return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" width="${VB.w*2}" height="${VB.h*2}">${sil}${g}</svg>`};
+// draw character so its feet sit at (cx, footY) with height h
+async function drawChar(x,c,o,cx,footY,h,sticker,shadow){
+  const img=await loadImg(fullSVG(c,o,sticker)),k=h/VB.h,w=VB.w*k;
+  x.save();if(shadow){x.shadowColor='rgba(60,40,30,.28)';x.shadowBlur=24;x.shadowOffsetY=12}
+  x.drawImage(img,cx-w/2,footY+VB.y*k,w,h);x.restore();
+}
+function rr(x,a,b,w,h,r){x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)}
+function lines(x,t,maxW){const out=[];let l='';for(const w of t.split(' ')){const tt=l?l+' '+w:w;if(x.measureText(tt).width>maxW&&l){out.push(l);l=w}else l=tt}if(l)out.push(l);return out}
+function para(x,t,cx,y,maxW,lh){const L=lines(x,t,maxW);L.forEach((s,i)=>x.fillText(s,cx,y+i*lh));return y+(L.length-1)*lh}
+const prng=s=>()=>{s=(s*9301+49297)%233280;return s/233280};
+function star(x,cx,cy,r,fill,rot=0,ink='#5B4036',lw=5){x.save();x.translate(cx,cy);x.rotate(rot);x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rad=i%2?r*.5:r;x.lineTo(Math.cos(a)*rad,Math.sin(a)*rad)}x.closePath();x.fillStyle=fill;x.fill();x.lineJoin='round';x.lineWidth=lw;x.strokeStyle=ink;x.stroke();x.restore()}
+function tape(x,cx,cy,w,rot,col){x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle=col;x.globalAlpha=.78;x.beginPath();x.moveTo(-w/2,-22);for(let i=0;i<=8;i++)x.lineTo(-w/2+w*i/8,-22+(i%2?4:0));x.lineTo(w/2,22);for(let i=8;i>=0;i--)x.lineTo(-w/2+w*i/8,22-(i%2?4:0));x.closePath();x.fill();x.restore()}
+function flower(x,cx,cy,r,col,rot=0){x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle=col;for(let i=0;i<10;i++){x.rotate(Math.PI/5);x.beginPath();x.ellipse(0,-r*.55,r*.16,r*.45,0,0,7);x.fill()}x.fillStyle='#6B4A3A';for(let i=0;i<6;i++){x.beginPath();x.arc(Math.cos(i)*r*.12,Math.sin(i*1.7)*r*.12,3,0,7);x.fill()}x.restore()}
+function heart(x,cx,cy,s,col,rot=0){x.save();x.translate(cx,cy);x.rotate(rot);x.scale(s,s);x.beginPath();x.moveTo(0,8);x.bezierCurveTo(-26,-10,-12,-30,0,-14);x.bezierCurveTo(12,-30,26,-10,0,8);x.fillStyle=col;x.fill();x.restore()}
+
+// ===== 1. SCRAPBOOK =====
+async function cardScrap(x,d){
+  const {c,P,R,st,r}=d,W=1080,H=1920,BR='#5B4036';
+  x.fillStyle='#F6F1E6';x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(120,140,175,.2)';x.lineWidth=2;for(let i=0;i<=W;i+=54){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<=H;j+=54){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
+  const rnd=prng(7);
+  [[90,160,30,'#F2C14E'],[990,120,26,'#9DB2DE'],[60,560,22,'#9DB2DE'],[1010,470,30,'#F2C14E'],[110,1080,24,'#F2C14E'],[985,1060,22,'#9DB2DE'],[70,1720,26,'#9DB2DE'],[1000,1760,30,'#F2C14E'],[880,300,18,'#F2C14E'],[200,330,16,'#9DB2DE']].forEach(([a,b,s,col],i)=>star(x,a,b,s,col,rnd()*1.2,'rgba(91,64,54,.75)',4));
+  x.textAlign='center';x.fillStyle=BR;
+  x.font='700 34px Caveat';x.fillText('OddlyHuman presents…',W/2,120);
+  x.font='700 118px Fredoka';x.fillText('my 2026,',W/2,250);
+  x.font='700 150px Fredoka';x.fillText('wrapped',W/2-20,392);
+  heart(x,880,320,2.0,'#F28B9B',.2);
+  // colour blob + sticker character
+  x.fillStyle=P.hi;x.beginPath();x.ellipse(430,800,300,290,0,0,7);x.fill();
+  await drawChar(x,c,{eyes:'happy',mouth:'grin',blush:.9,aL:150,aR:-150},430,1060,560,true,true);
+  tape(x,300,520,170,-.5,'#F7C9D4');
+  // "I was ___" label sticker
+  x.save();x.translate(250,1080);x.rotate(-.07);x.fillStyle='#fff';rr(x,-175,-58,350,112,56);x.fill();x.fillStyle=P.body;rr(x,-163,-46,326,88,44);x.fill();x.lineWidth=4;x.strokeStyle=BR;x.stroke();
+  x.fillStyle=BR;x.font='700 50px Fredoka';x.fillText(`I was ${P.name}!`,0,17);x.restore();
+  // stamp with personality
+  x.save();x.translate(815,720);x.rotate(.08);
+  const sw=330,sh=400;x.fillStyle='#fff';x.beginPath();
+  const sc=(ax,ay,bx,by,n)=>{for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,mx=ax+(bx-ax)*(t0+t1)/2,my=ay+(by-ay)*(t0+t1)/2;x.lineTo(ax+(bx-ax)*t0,ay+(by-ay)*t0);x.arc(mx,my,9,0,Math.PI,false)}};
+  x.shadowColor='rgba(60,40,30,.25)';x.shadowBlur=18;x.shadowOffsetY=8;x.rect(-sw/2,-sh/2,sw,sh);x.fill();x.shadowColor='transparent';
+  x.fillStyle='#F6F1E6';for(let i=0;i<=12;i++){[[-sw/2+i*sw/12,-sh/2],[-sw/2+i*sw/12,sh/2]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,9,0,7);x.fill()})}for(let i=0;i<=14;i++){[[-sw/2,-sh/2+i*sh/14],[sw/2,-sh/2+i*sh/14]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,9,0,7);x.fill()})}
+  x.fillStyle=P.body;rr(x,-sw/2+26,-sh/2+26,sw-52,sh-52,8);x.fill();
+  x.fillStyle=BR;x.font='700 22px Poppins';x.fillText('PERSONALITY',0,-118);x.fillText('OF THE YEAR',0,-90);
+  x.font='700 62px Fredoka';const tl=R.title.replace('The ','the ').split(' ');const l1=tl.slice(0,1).join(' '),l2=tl.slice(1).join(' ');
+  x.font='600 44px Fredoka';x.fillText(l1,0,-20);x.font='700 58px Fredoka';const L2=lines(x,l2,250);L2.forEach((s,i)=>x.fillText(s,0,48+i*60));
+  x.font='40px Poppins';x.fillText(P.em,0,Math.min(150,48+L2.length*60+14));x.restore();
+  // postmark
+  x.save();x.translate(930,920);x.strokeStyle='rgba(200,60,60,.7)';x.lineWidth=5;x.beginPath();x.arc(0,0,78,0,7);x.stroke();x.beginPath();x.arc(0,0,58,0,7);x.stroke();
+  x.fillStyle='rgba(200,60,60,.75)';x.font='700 20px Poppins';x.fillText('DEC 2026',0,7);for(let i=0;i<4;i++){x.beginPath();x.moveTo(-200,-30+i*20);x.bezierCurveTo(-150,-50+i*20,-120,-10+i*20,-80,-30+i*20);x.stroke()}x.restore();
+  flower(x,1000,1220,70,'#F4A7B9',.3);
+  // pink note with handwriting stats
+  x.save();x.translate(540,1450);x.rotate(-.025);x.shadowColor='rgba(60,40,30,.22)';x.shadowBlur=22;x.shadowOffsetY=10;x.fillStyle='#FCEBF0';rr(x,-440,-235,880,470,22);x.fill();x.shadowColor='transparent';
+  x.strokeStyle='rgba(200,150,165,.35)';x.lineWidth=2;for(let j=-150;j<=200;j+=66){x.beginPath();x.moveTo(-400,j+14);x.lineTo(400,j+14);x.stroke()}
+  x.textAlign='left';x.fillStyle='#4A3530';x.font='700 44px Caveat';x.fillText('dear me, this year you…',-395,-170);
+  x.font='600 42px Caveat';st.forEach(([b,l],i)=>{const t=`♡ ${b} ${l.replace(/^times you /,'times you ')}`;const L=lines(x,t,780);x.fillText(L[0]+(L.length>1?' '+L.slice(1).join(' '):''),-395,-96+i*66)});
+  x.font='600 40px Caveat';x.fillText(R.era.replace('2027 era: ','next year: '),-395,102);
+  x.textAlign='right';x.font='700 46px Caveat';x.fillText(`— ${P.name} ${P.em}`,400,190);x.restore();
+  tape(x,180,1225,190,-.25,'rgba(157,178,222,.9)');tape(x,900,1235,190,.3,'rgba(242,193,78,.85)');
+  // mix stickers
+  x.textAlign='center';r.order.forEach((k,i)=>{const cx=300+i*240,cy=1765;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,64,0,7);x.fill();x.fillStyle=PAL[k].body;x.beginPath();x.arc(cx,cy,54,0,7);x.fill();x.lineWidth=4;x.strokeStyle=BR;x.stroke();
+    x.fillStyle=BR;x.font='700 40px Fredoka';x.fillText(r.pc[k]+'%',cx,cy+6);x.font='600 22px Poppins';x.fillText(PAL[k].name,cx,cy+34)});
+  x.fillStyle=BR;x.font='700 38px Fredoka';x.fillText(`which one are you?  ✿  ${HANDLE}`,W/2,1892);
+}
+
+// ===== 2. NEWSPAPER =====
+async function cardNews(x,d){
+  const {c,P,R,st,r,num}=d,W=1080,H=1920,S=STORY[c],INKK='#141414',BLUE='#1561C2';
+  x.fillStyle=BLUE;x.fillRect(0,0,W,H);
+  const px=90,py=150,pw=900,ph=1610;
+  [[.05,18,10],[-.03,-14,6]].forEach(([rot,dx,dy])=>{x.save();x.translate(W/2+dx,py+ph/2+dy);x.rotate(rot);x.fillStyle='#F3EDDD';x.fillRect(-pw/2,-ph/2,pw,ph);x.lineWidth=5;x.strokeStyle=INKK;x.strokeRect(-pw/2,-ph/2,pw,ph);x.restore()});
+  x.fillStyle='#FBF6E9';x.fillRect(px,py,pw,ph);x.lineWidth=5;x.strokeStyle=INKK;x.strokeRect(px,py,pw,ph);
+  const L=px+40,Rr=px+pw-40,CW=Rr-L;
+  // masthead
+  x.lineWidth=4;x.strokeRect(L,py+36,CW,150);x.textAlign='center';
+  {let fs=74;do{x.font=`400 ${fs}px "Rubik Mono One"`;fs-=2}while(x.measureText('THE ODDLY TIMES').width>CW-60)}x.lineWidth=12;x.strokeStyle=INKK;x.lineJoin='round';x.strokeText('THE ODDLY TIMES',W/2,py+138);x.fillStyle=P.body;x.fillText('THE ODDLY TIMES',W/2,py+138);
+  x.fillStyle=INKK;x.font='700 20px "Space Mono"';x.textAlign='left';x.fillText('VOL.2026 NO.1',L,py+222);x.textAlign='center';x.fillText('ALL THE FEELINGS FIT TO PRINT',W/2,py+222);x.textAlign='right';x.fillText('DEC 2026',Rr,py+222);
+  x.lineWidth=3;x.beginPath();x.moveTo(L,py+238);x.lineTo(Rr,py+238);x.stroke();
+  // headline
+  x.textAlign='left';x.font='400 50px "Rubik Mono One"';const hy=para(x,S.head(num),L,py+304,CW,60);
+  x.font='700 24px "Space Mono"';const deck=typeof S.deck==='function'?S.deck(num):S.deck;x.fillText(deck,L,hy+46);
+  const top=hy+78;x.lineWidth=3;x.beginPath();x.moveTo(L,top);x.lineTo(Rr,top);x.stroke();
+  // columns
+  const c1=L,c1w=220,c2=L+c1w+20,c2w=330,c3=c2+c2w+20,c3w=Rr-c3,colH=640;
+  x.font='700 19px "Space Mono"';x.fillText('BY STAFF REPORTER',c1,top+34);x.beginPath();x.moveTo(c1,top+48);x.lineTo(c1+c1w,top+48);x.stroke();
+  x.font='400 19px "Space Mono"';para(x,S.body(num),c1,top+82,c1w,27);
+  // picture
+  x.fillStyle=BLUE;x.fillRect(c2,top+16,c2w,colH);x.lineWidth=4;x.strokeRect(c2,top+16,c2w,colH);
+  x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.arc(c2+c2w/2,top+300,150,0,7);x.fill();
+  await drawChar(x,c,{eyes:c==='M'?'wide':c==='P'?'tired':'happy',mouth:c==='M'?'o':c==='P'?'flat':'grin',sweat:c==='M'?1:0,blush:c==='Y'?.9:0},c2+c2w/2,top+500,400,false,true);
+  x.fillStyle='#fff';x.textAlign='center';x.font='700 19px "Space Mono"';const ql=lines(x,S.quote,c2w-40);ql.forEach((s,i)=>x.fillText(s,c2+c2w/2,top+560+i*26));x.font='400 17px "Space Mono"';x.fillText('— SUSPECT',c2+c2w/2,top+560+ql.length*26+6);
+  // other headlines
+  x.textAlign='left';x.fillStyle=INKK;x.font='700 19px "Space Mono"';x.fillText('OTHER HEADLINES',c3,top+34);x.beginPath();x.moveTo(c3,top+48);x.lineTo(Rr,top+48);x.stroke();
+  let yy=top+90;[[`${st[1][0]} ${st[1][1]}`.toUpperCase(),'page 2'],[st[2][1].replace('#1 ','').toUpperCase().replace(/^(THOUGHT|PLACE|GENRE): /,'#1 $1: '),'page 3'],[R.era.toUpperCase(),'page 4']].forEach(([h,pg],i)=>{
+    x.font='700 21px "Space Mono"';const e=para(x,h,c3,yy,c3w,28);x.font='400 17px "Space Mono"';x.fillText(pg,c3,e+30);yy=e+76;if(i<2){x.beginPath();x.moveTo(c3,yy-28);x.lineTo(Rr,yy-28);x.stroke()}});
+  // bottom boxes
+  const by=top+colH+46,bh=Math.min(300,py+ph-40-by),bw=(CW-40)/3;
+  [['#86D3B0'],['#E8774F'],['#F6B8D0']].forEach(([col],i)=>{const bx=L+i*(bw+20);x.fillStyle=col;x.fillRect(bx,by,bw,bh);x.lineWidth=4;x.strokeStyle=INKK;x.strokeRect(bx,by,bw,bh)});
+  x.fillStyle=INKK;x.textAlign='center';
+  x.font='700 18px "Space Mono"';x.fillText('PERSONALITY',L+bw/2,by+50);x.fillText('OF THE YEAR',L+bw/2,by+74);
+  x.font='400 24px "Rubik Mono One"';R.title.toUpperCase().split(' ').forEach((w,i)=>{let fs=24;x.font=`400 ${fs}px "Rubik Mono One"`;while(x.measureText(w).width>bw-30&&fs>14){fs--;x.font=`400 ${fs}px "Rubik Mono One"`}x.fillText(w,L+bw/2,by+130+i*40)});
+  const b2=L+bw+20;x.font='400 34px "Rubik Mono One"';x.fillText('WANTED',b2+bw/2,by+56);
+  await drawChar(x,c,{eyes:c==='P'?'tired':'flat',mouth:'flat',aL:-50,aR:50},b2+bw/2,by+bh-12,bh-80,false,false);
+  const b3=L+2*(bw+20);x.font='700 18px "Space Mono"';x.fillText('THIS YEAR’S MIX',b3+bw/2,by+50);
+  x.font='400 28px "Rubik Mono One"';r.order.forEach((k,i)=>x.fillText(`${r.pc[k]}% ${PAL[k].name.toUpperCase()}`,b3+bw/2,by+108+i*56));
+  x.fillStyle='#fff';x.font='400 34px "Rubik Mono One"';x.fillText('WHICH ONE ARE YOU?',W/2,1834);x.font='700 32px "Space Mono"';x.fillText(HANDLE,W/2,1882);
+}
+
+// ===== 3. BENTO (OddlyHuman dusk + pastel tiles, same palette as the Reels) =====
+const BC={y:'#FFD67E',pink:'#FF8FA3',lav:'#B8A1F0',mint:'#A7F3D0',sky:'#7FD3FF',cream:'#FFF6E6',peach:'#FFC9A8'};
+const TGRAD={M:['#DDF0E5','#A7C4B6'],P:['#E4DCFF','#B8A1F0'],Y:['#FFF1C9','#FED178']};
+function spark(x,cx,cy,r,col){x.save();x.translate(cx,cy);x.fillStyle=col;x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rad=i%2?r*.3:r;x.lineTo(Math.cos(a)*rad,Math.sin(a)*rad)}x.closePath();x.fill();x.restore()}
+async function cardBento(x,d){
+  const {c,P,R,st,r}=d,W=1080,H=1920,G=24,M=60;
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2B1F3F');g.addColorStop(.6,'#4A3157');g.addColorStop(1,'#5A3A5E');x.fillStyle=g;x.fillRect(0,0,W,H);
+  {const rg=x.createRadialGradient(540,620,0,540,620,700);rg.addColorStop(0,'rgba(255,143,122,.22)');rg.addColorStop(1,'rgba(255,143,122,0)');x.fillStyle=rg;x.fillRect(0,0,W,H)}
+  // fairy lights across the top
+  x.strokeStyle='rgba(42,26,42,.9)';x.lineWidth=3;x.beginPath();x.moveTo(0,40);for(let i=0;i<=11;i++)x.quadraticCurveTo(i*100+50,72,i*100+100,40);x.stroke();
+  for(let i=0;i<22;i++){const lx=25+i*50,ly=46+Math.sin(i*1.57)*10;const lg=x.createRadialGradient(lx,ly,0,lx,ly,22);lg.addColorStop(0,'rgba(255,214,122,.7)');lg.addColorStop(1,'rgba(255,214,122,0)');x.fillStyle=lg;x.beginPath();x.arc(lx,ly,22,0,7);x.fill();x.fillStyle='#FFE3A3';x.beginPath();x.arc(lx,ly,6,0,7);x.fill()}
+  const tile=(a,b,w,h,col)=>{x.save();x.shadowColor='rgba(10,5,20,.35)';x.shadowBlur=24;x.shadowOffsetY=10;x.fillStyle=col;rr(x,a,b,w,h,44);x.fill();x.restore()};
+  const CW=W-2*M,Lw=560,Rw=CW-Lw-G;let y=100;
+  // header
+  tile(M,y,CW,130,BC.cream);x.textAlign='left';x.fillStyle=INK;x.font='800 56px Poppins';x.fillText('2026 Wrapped',M+44,y+86);
+  x.textAlign='right';x.font='700 24px Poppins';x.globalAlpha=.6;x.fillText('ODDLYHUMAN',M+CW-44,y+78);x.globalAlpha=1;
+  {const tw=x.measureText('ODDLYHUMAN').width;['#FED178','#B8A1F0','#A7C4B6'].forEach((col,i)=>{x.fillStyle=col;x.beginPath();x.arc(M+CW-44-tw-110+i*34,y+70,13,0,7);x.fill()})}y+=130+G;
+  // big character tile
+  const bigH=640,[g1,g2]=TGRAD[c],tg=x.createLinearGradient(M,y,M,y+bigH);tg.addColorStop(0,g1);tg.addColorStop(1,g2);tile(M,y,Lw,bigH,tg);
+  x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.arc(M+Lw/2,y+330,205,0,7);x.fill();
+  x.textAlign='left';x.fillStyle=INK;x.font='700 34px Poppins';x.fillText('This year I was',M+40,y+70);x.font='800 92px Poppins';x.fillText(P.name,M+40,y+160);
+  // confetti in the tile
+  for(let i=0;i<16;i++){const cx=M+40+((Math.sin(i*127.1)*43758.5%1+1)%1)*(Lw-80),cy=y+200+((Math.sin(i*311.7)*2463.6%1+1)%1)*380;x.save();x.translate(cx,cy);x.rotate(i);x.fillStyle=[BC.y,BC.pink,BC.lav,BC.mint,BC.sky][i%5];rr(x,-6,-10,12,20,3);x.fill();x.restore()}
+  await drawChar(x,c,{eyes:'happy',mouth:'grin',blush:.9,aL:150,aR:-150},M+Lw/2,y+bigH-30,410,true,true);
+  spark(x,M+Lw-70,y+90,30,'#fff');
+  // right stack
+  const rx=M+Lw+G,h1=(bigH-G)/2;
+  tile(rx,y,Rw,h1,BC.pink);x.fillStyle=INK;x.font='800 96px Poppins';x.fillText(String(st[0][0]),rx+34,y+126);x.font='700 25px Poppins';para(x,st[0][1],rx+34,y+176,Rw-60,32);
+  tile(rx,y+h1+G,Rw,h1,BC.sky);x.fillStyle=INK;x.font='800 62px Poppins';x.fillText(String(st[1][0]),rx+34,y+h1+G+92);x.font='700 25px Poppins';para(x,st[1][1],rx+34,y+h1+G+140,Rw-60,32);
+  y+=bigH+G;
+  // personality
+  tile(M,y,CW,230,BC.y);x.fillStyle=INK;x.textAlign='center';x.font='700 24px Poppins';x.fillText('PERSONALITY OF THE YEAR',W/2,y+64);x.font='800 76px Poppins';x.fillText(`${R.title} ${P.em}`,W/2,y+158);
+  x.font='600 24px Poppins';x.globalAlpha=.75;x.fillText(R.line,W/2,y+202);x.globalAlpha=1;
+  spark(x,M+46,y+46,18,'#fff');spark(x,M+CW-46,y+184,18,'#fff');y+=230+G;
+  // donut + top thing
+  const dh=440;tile(M,y,Rw,dh,BC.cream);
+  let a0=-Math.PI/2;const dcx=M+Rw/2,dcy=y+190;r.order.forEach(k=>{if(!r.pc[k])return;const a1=a0+Math.PI*2*r.pc[k]/100;x.beginPath();x.arc(dcx,dcy,130,a0+.025,a1-.025);x.lineWidth=52;x.strokeStyle=PAL[k].body;x.lineCap='butt';x.stroke();a0=a1});
+  x.fillStyle=INK;x.font='800 54px Poppins';x.fillText(r.pc[c]+'%',dcx,dcy+18);
+  x.font='700 19px Poppins';r.order.forEach((k,i)=>{const lx=M+Rw/6*(2*i+1);x.fillStyle=PAL[k].deep;x.beginPath();x.arc(lx,y+375,8,0,7);x.fill();x.fillStyle=INK;x.fillText(`${PAL[k].name} ${r.pc[k]}%`,lx,y+410)});
+  const tx=M+Rw+G,tw=Lw;tile(tx,y,tw,dh,BC.lav);x.textAlign='left';x.fillStyle=INK;x.font='800 80px Poppins';x.fillText(st[2][0],tx+40,y+110);
+  x.font='800 34px Poppins';const e=para(x,st[2][1],tx+40,y+168,tw-80,44);
+  x.font='700 26px Poppins';x.globalAlpha=.75;para(x,R.era,tx+40,Math.max(e+70,y+330),tw-80,34);x.globalAlpha=1;
+  spark(x,tx+tw-60,y+64,26,'#fff');y+=dh+G;
+  // footer
+  const fh=H-60-y;tile(M,y,CW,fh,BC.mint);x.font='800 42px Poppins';x.textAlign='left';
+  {const a='Which one are you?  ',wa=x.measureText(a).width,em='💛💜💚',wt=wa+x.measureText(em).width,sx=W/2-wt/2;x.fillStyle=INK;x.fillText(a,sx,y+fh/2-6);x.fillText(em,sx+wa,y+fh/2-6)}
+  x.textAlign='center';x.font='700 30px Poppins';x.globalAlpha=.75;x.fillText(HANDLE,W/2,y+fh/2+40);x.globalAlpha=1;
+}
+async function drawCard(style,d){
+  await Promise.all(FONTS.map(f=>document.fonts.load(f)));
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');
+  await ({scrap:cardScrap,news:cardNews,bento:cardBento}[style])(x,d);return cv;
+}
+}
+</script>
+</body></html>
